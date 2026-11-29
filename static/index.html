@@ -806,7 +806,7 @@ body {
 
     try {
 
-        const response = await fetch("/download-video", {
+        const response = await fetch(`${API_BASE_URL}/download-video`, {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"
@@ -923,6 +923,7 @@ body {
     const clipsContainer = document.getElementById("clips-container");
 
 function displayClips(clips) {
+    const API_BASE_URL = "https://participated-until-scsi-queen.trycloudflare.com";
     clipsContainer.innerHTML = "";
 
     if (!clips || clips.length === 0) {
