@@ -740,6 +740,7 @@ body {
     </div>
     
     <script>
+        const API_BASE_URL = "https://participated-until-scsi-queen.trycloudflare.com";  
         const fileInput = document.getElementById("file-input");
         const fileName = document.getElementById("file-name");
         const uploadStatus = document.getElementById("upload-status");
@@ -939,7 +940,7 @@ function displayClips(clips) {
 
         // Video player
         const video = document.createElement("video");
-        video.src = `/download/${encodeURIComponent(clip.filename)}`;
+        video.src = `${API_BASE_URL}/download/${encodeURIComponent(clip.filename)}`;
         video.controls = true;
         video.className = "clip-video";
 
@@ -953,7 +954,7 @@ function displayClips(clips) {
         duration.className = "clip-duration";
         // Download button
         const download = document.createElement("a");
-        download.href = `/download/${encodeURIComponent(clip.filename)}`;
+        download.href = `${API_BASE_URL}/download/${encodeURIComponent(clip.filename)}`;
         download.download = clip.filename;
         download.textContent = "Download Clip";
         download.className = "download-btn";

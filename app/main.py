@@ -19,8 +19,19 @@ from app.highlights import (
 )
 from app.subtitles import generate_word_ass, burn_subtitles
 from app.video_downloader import download_video
+from fastapi.middleware.cors import CORSMiddleware
 
 app = FastAPI(title="AI Clip Maker")
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        "https://ai-clip-project-static.vercel.app"
+    ],
+    allow_credentials=False,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 app.mount(
     "/static",
