@@ -854,7 +854,7 @@ body {
 
             // Step 1: Extract audio
             const audioResponse = await fetch(
-                `/extract-audio/${encodeURIComponent(uploadedVideoFilename)}`,
+                `${API_BASE_URL}/extract-audio/${encodeURIComponent(uploadedVideoFilename)}`,
                 {
                     method: "POST"
                 }
@@ -877,7 +877,7 @@ body {
                 throw new Error("Please choose between 1 and 10 clips.");
             }
 
-            const clipResponse = await fetch("/generate-auto-clips", {
+            const clipResponse = await fetch(`${API_BASE_URL}/generate-auto-clips`, {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json"
