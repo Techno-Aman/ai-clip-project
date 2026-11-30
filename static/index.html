@@ -740,7 +740,7 @@ body {
     </div>
     
     <script>
-        const API_BASE_URL = "https://participated-until-scsi-queen.trycloudflare.com";  
+        const API_BASE_URL = "https://cuts-irrigation-vincent-heads.trycloudflare.com";  
         const fileInput = document.getElementById("file-input");
         const fileName = document.getElementById("file-name");
         const uploadStatus = document.getElementById("upload-status");
@@ -766,7 +766,7 @@ body {
             formData.append("file", file);
 
             try {
-                const response = await fetch("/upload", {
+                const response = await fetch(`${API_BASE_URL}/upload`, {
                     method: "POST",
                     body: formData
                 });
@@ -923,7 +923,7 @@ body {
     const clipsContainer = document.getElementById("clips-container");
 
 function displayClips(clips) {
-    const API_BASE_URL = "https://participated-until-scsi-queen.trycloudflare.com";
+    const API_BASE_URL = "https://cuts-irrigation-vincent-heads.trycloudflare.com";
     clipsContainer.innerHTML = "";
 
     if (!clips || clips.length === 0) {
